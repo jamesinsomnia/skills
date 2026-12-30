@@ -77,3 +77,7 @@ The first time in a project, Claude makes a small brand file with your logo, fon
 The scenes of the example in `standup-video/assets/example`:
 
 ![Six example scenes: a title, a flow, a count, a list, bars and big numbers](docs/standup-video.png)
+
+## Licence
+
+[MIT](LICENSE). The voice (Kokoro) is a separate download with its own licence, Apache 2.0.
