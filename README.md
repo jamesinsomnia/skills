@@ -8,6 +8,26 @@ Skills for Claude Code that the team shares.
 
 ## Install
 
+You need access to this repo first: ask James.
+
+### With a prompt
+
+Paste this into Claude Code:
+
+```text
+Install the standup-video skill for me from https://github.com/jamesinsomnia/skills (a private repo, I have access).
+
+1. Clone the repo to ~/skills. If it is already there, pull the newest version.
+2. Link ~/skills/standup-video to ~/.claude/skills/standup-video. On Windows, copy the folder instead. If something is already at that place, stop and ask me.
+3. Check that I have Node 20.11 or newer, ffmpeg, and Playwright with Chromium. Tell me what is missing, and ask me before you install anything.
+4. Test it: run scripts/render.mjs of the skill on assets/example/video.json with --check, and show me the picture it makes.
+5. The voice needs about 500 MB more. Ask me if I want it.
+
+At the end, tell me in two lines how to make my first video.
+```
+
+### By hand
+
 ```bash
 git clone https://github.com/jamesinsomnia/skills.git ~/skills
 mkdir -p ~/.claude/skills
