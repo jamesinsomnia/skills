@@ -19,7 +19,8 @@ Install the standup-video skill for me from https://github.com/jamesinsomnia/ski
 2. Link ~/skills/standup-video to ~/.claude/skills/standup-video. On Windows, copy the folder instead. If something is already at that place, stop and ask me.
 3. Check that I have Node 20.11 or newer, ffmpeg, and Playwright with Chromium. Tell me what is missing, and ask me before you install anything.
 4. Test it: run scripts/render.mjs of the skill on assets/example/video.json with --check, and show me the picture it makes.
-5. The voice needs about 500 MB more. Ask me if I want it.
+5. Install the voice (about 500 MB, once): npm install --prefix ~/.cache/update-video-voice --ignore-scripts kokoro-js@1.2.1
+6. Test the voice: make a video with one title scene that has a "say" text, and give me the file to listen to. The first run downloads the voice itself (about 90 MB).
 
 At the end, tell me in two lines how to make my first video.
 ```
@@ -31,6 +32,22 @@ git clone https://github.com/jamesinsomnia/skills.git ~/skills
 mkdir -p ~/.claude/skills
 ln -s ~/skills/standup-video ~/.claude/skills/standup-video
 ```
+
+The tools it needs, once (on a Mac):
+
+```bash
+brew install node ffmpeg
+npm install --prefix ~/.cache/update-video playwright
+npx --prefix ~/.cache/update-video playwright install chromium
+```
+
+The voice, once (about 500 MB, any computer). It runs on your own computer, free and without an account:
+
+```bash
+npm install --prefix ~/.cache/update-video-voice --ignore-scripts kokoro-js@1.2.1
+```
+
+The first video with a voice also downloads the voice itself, so it takes a little longer. Leave this step out if you only want silent videos.
 
 Start a new Claude Code session. To get a newer version later: `git -C ~/skills pull`.
 
@@ -50,10 +67,8 @@ Claude collects the changes from GitHub and your notes, chooses the scenes, chec
 
 It needs:
 
-- Node 20.11 or newer
-- `ffmpeg` (Mac: `brew install ffmpeg`)
-- Playwright with Chromium. The first run prints the command that installs it
-- Only for the voice: about 500 MB, once. The first run with a voice prints the command
+- Node 20.11 or newer, `ffmpeg`, and Playwright with Chromium
+- For the voice: `kokoro-js`, see Install. To hear one, say "with a voice". The default is Heart, an American woman; five more are in [scenes.md](standup-video/references/scenes.md#sound)
 
 The first time in a project, Claude makes a small brand file with your logo, fonts and colors. After that, all videos of the project look the same.
 
