@@ -1,6 +1,6 @@
 # Skills
 
-Skills for Claude Code that the team shares.
+Skills for Claude Code.
 
 | Skill | What it does |
 | --- | --- |
@@ -8,14 +8,12 @@ Skills for Claude Code that the team shares.
 
 ## Install
 
-You need access to this repo first: ask James.
-
 ### With a prompt
 
 Paste this into Claude Code:
 
 ```text
-Install the standup-video skill for me from https://github.com/jamesinsomnia/skills (a private repo, I have access).
+Install the standup-video skill for me from https://github.com/jamesinsomnia/skills.
 
 1. Clone the repo to ~/skills. If it is already there, pull the newest version.
 2. Link ~/skills/standup-video to ~/.claude/skills/standup-video. On Windows, copy the folder instead. If something is already at that place, stop and ask me.
