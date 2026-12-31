@@ -8,6 +8,9 @@ Paths count from the folder of the JSON file. `\n` in a title starts a new line 
   "note": "Shown under the title on the web page. Optional.",
   "out": "update-2026-12-29.mp4",
   "brand": "brand.json",
+  "tempo": 1.25,
+  "pause": 0.5,
+  "voice": { "name": "af_heart", "speed": 1.12 },
   "scenes": [ { "type": "title", "title": "What is new", "text": "Project · 29 December" } ]
 }
 ```
@@ -30,8 +33,9 @@ An object, or the path of a JSON file that several videos share (paths in that f
 |---|---|---|
 | `say` | in a scene | what the voice says; the scene becomes long enough for it |
 | `recording` | in a scene | a sound file of a person speaking, in place of `say` |
-| `voice` | top level | `{ "name": "af_heart", "speed": 1 }`. Natural voices, on every computer after one install (the script prints the command; ask first, about 500 MB): `af_heart` and `af_bella` (American women, the best two), `bf_emma` (British woman), `am_michael`, `am_fenrir` (American men), `bm_george` (British man). Or a voice of the Mac: `{ "name": "Samantha", "rate": 175 }`, names with `say -v '?'` |
-| `pause` | top level | seconds between the end of the voice and the next scene, the same in all scenes. 2 feels quick. Without it a scene stays until its text can be read |
+| `voice` | top level | `{ "name": "af_heart", "speed": 1.12 }` (1 is calm, above 1.2 is hard to follow). Natural voices, on every computer after one install (the script prints the command; ask first, about 500 MB): `af_heart` and `af_bella` (American women, the best two), `bf_emma` (British woman), `am_michael`, `am_fenrir` (American men), `bm_george` (British man). Or a voice of the Mac: `{ "name": "Samantha", "rate": 175 }`, names with `say -v '?'` |
+| `pause` | top level | seconds between the end of the voice and the next scene, the same in all scenes. 0.5 is lively, 2 is calm. Without it a scene stays until its text can be read |
+| `tempo` | top level | how fast everything moves: 1 without it, 1.25 is lively. The voice has its own `speed` |
 | `sound` | top level | `true`: sound effects, also without a voice. `false`: a voice without effects |
 
 ## Scenes
@@ -48,8 +52,11 @@ Every scene also takes `seconds` (the default follows the amount of text; set it
 | `bars` | progress, or before against after (over time: `columns`) | `title`, `text`, `items`: `{ "label", "value" }`, `unit` (default `%`), `max` (a full bar; default 100 for `%`, else the biggest value), `note` |
 | `columns` | how one number changes over days, weeks or months, 3 to 12 columns | like `bars`; `max` is by default the biggest value, and every column starts at 0. `"light": true` on an item that is not finished yet (say so in `note`) |
 | `numbers` | the end, 1 to 3 big numbers | `items`: `{ "value", "label", "unit", "before" }` (`before` is a sign in front, such as `$`; a `value` in quotes is shown as it is and does not count up), `text` |
-
 | `recap` | the end: everything on one screen, like the last slide of an Apple event | `items`: 8 to 15 tiles, see below |
+| `story` | a problem, so that nobody has to ask: what happened, why, now | `title`, `items`: 2 or 3 cards `{ "label", "text", "icon": "x.svg" }`, or `"big": "$48"` in place of the icon (`"was": "$55"` is struck out first), `"on": true` on the last. `tag`, `note` |
+| `icons` | a new icon set | `title`, `text`, `tag`, `old` and `icons` (folders of plain `.svg` files, one color, no company logos), `labels` (two lines: about the old ones, about the new ones), `before` and `after` (the same phone screen), `land`: icons that fly to their place, `{ "icon": "Search", "at": [x, y], "size": 0.06, "white": true }` in parts of the screen, `zooms`: `[[x, y, 2]]` |
+| `custom` | an animation of its own, for the one or two changes that deserve it | `file`: a `.js` file next to the JSON, `title`, `text`, `tag`, `pictures`: `{ "name": "x.png" }`, `drawings`: a folder of `.svg` files. How to make one that is smooth: [animation.md](animation.md) |
+| `pages` | paper: which page is missing | `title`, `text`, `items`: `"Page 1"` or `{ "text": "Page 2 is missing", "missing": true }` |
 
 `shot`, `flow` and `count` also take `tag` (the state), `tagOn: true` (strong color) and `chips` (2 to 4 short words).
 
@@ -61,6 +68,7 @@ Every scene also takes `seconds` (the default follows the amount of text; set it
 - `focus`: `[x, y]`, the point the camera moves to, as parts of the frame: `[0.5, 0.5]` is the middle, `[0, 0]` the top left. `zoom`: 1.45 without it.
 - `mark`: `[x, y, width, height]`, a box around the thing to see, also in parts of the frame.
 - `top`: how far a tall picture is scrolled, in frame heights (`0.5` = half a frame down).
+- `hold`: seconds before the line wipes from `before` to `after`, so that the voice can name the problem first. With `focus` the camera goes there first.
 - `beforeLabel`, `afterLabel`: in place of "Before" and "Now". Use "New" when it is not live yet.
 
 Pictures at two or three times the screen size stay sharp when the camera zooms. The frame shows the top part of a picture that is taller than the frame.

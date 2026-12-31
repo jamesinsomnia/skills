@@ -4,6 +4,7 @@
   "scenes": [
     { "type": "title", "title": "What is new", "text": "Example project · this week" },
     { "type": "flow", "title": "Reports arrive\nby themselves", "text": "Nobody copies numbers by hand now.", "tag": "Live", "tagOn": true, "items": ["The day ends", { "text": "The job adds everything up", "on": true }, "The team gets one email"] },
+    { "type": "custom", "file": "one-list.js", "title": "Three inboxes,\none list", "text": "Every message lands in the same place now, so nobody has to look in three.", "tag": "Live", "tagOn": true, "seconds": 7.5 },
     { "type": "count", "title": "Stuck orders\nmove on", "text": "2 still wait for a person.", "to": 22, "of": 24 },
     { "type": "list", "title": "Also new", "items": ["Search finds names with accents", "The page opens on old phones", { "text": "Export to a spreadsheet", "tag": "Being tested" }] },
     { "type": "bars", "title": "A report used to take 40 minutes", "unit": " min", "max": 40, "items": [{ "label": "Before", "value": 40 }, { "label": "Now", "value": 2 }] },
